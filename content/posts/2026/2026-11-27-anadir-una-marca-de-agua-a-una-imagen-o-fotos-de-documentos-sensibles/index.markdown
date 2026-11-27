@@ -1,8 +1,9 @@
 ---
 pid: 740
 type: "post"
-title: "Añadir una marca de agua a una imagen o fotos de documentos sensibles"
-url: "/2026/11/anadir-una-marca-de-agua-a-una-imagen-o-fotos-de-documentos-sensibles/"
+title: "Añadir una marca de agua a una imagen o fotos de documentos personales"
+url: "/2026/11/anadir-una-marca-de-agua-a-una-imagen-o-fotos-de-documentos-personales/"
+aliases: ["/2026/11/anadir-una-marca-de-agua-a-una-imagen-o-fotos-de-documentos-sensibles/"]
 date: 2026-11-27T18:00:00+02:00
 language: "es"
 index: true
