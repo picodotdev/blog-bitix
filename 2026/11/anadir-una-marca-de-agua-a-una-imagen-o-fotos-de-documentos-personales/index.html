@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta name="base" href="/blog-bitix/">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="picodotdev">
+  <meta name="keywords" content="java, programacion, software, hardware, tapestry, software libre, gnu, linux, gnu/linux, unix, arch, arch linux, web, html, css, javascript, tutorial, guía, básico, avanzado, análisis, tecnología, juegos, productos">
+  <meta name="description" content="Enviar una foto del DNI para abrir una cuenta o contratar un servicio se ha vuelto algo cotidiano, pero cada copia que entregamos puede acabar en manos equivocadas tras una filtración. Una simple marca de agua dificulta su reutilización y ayuda a identificar el origen de la fuga. En este artículo vemos cómo añadir una marca de agua a una imagen en GNU/Linux con ImageMagick y un script de Bash. ¿Sabes dónde acabará la copia de tu DNI que acabas de enviar? Con ImageMagick y unas líneas de Bash puedes marcarla antes de entregarla, para dificultar su uso fraudulento y rastrear una posible filtración. &hellip;">
+  <meta name="theme-color" content="#FFFFFF"/>
+
+  <title>Añadir una marca de agua a una imagen o fotos de documentos personales</title>
+
+  <link rel="shortcut icon" href="/blog-bitix/assets/favicon.ico">
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/blog-bitix/assets/apple-touch-icon-144-precomposed.png">
+  <link rel="canonical" type="text/html" href="https://picodotdev.github.io/blog-bitix/2026/11/anadir-una-marca-de-agua-a-una-imagen-o-fotos-de-documentos-personales/" hreflang="es">
+  <link rel="alternate" type="application/rss&#43;xml" href="https://picodotdev.github.io/blog-bitix/index.xml" hreflang="es" title="Blog Bitix">
+  <link rel="alternate" href="https://picodotdev.github.io/blog-bitix/2026/11/anadir-una-marca-de-agua-a-una-imagen-o-fotos-de-documentos-personales/" hreflang="es" title="Añadir una marca de agua a una imagen o fotos de documentos personales">
+  
+  
+  <link rel="humans" type="text/plain" href="/blog-bitix/humans.txt">
+  <link rel="preload" href="/blog-bitix/asssets/fonts/pt-serif/pt-serif.css" as="style">
+  <link rel="preload" href="/blog-bitix/asssets/fonts/open-sans/open-sans.css" as="style">
+  <link href="/blog-bitix/assets/fonts/pt-serif/pt-serif.css" rel="stylesheet">
+  <link href="/blog-bitix/assets/fonts/open-sans/open-sans.css" rel="stylesheet">
+
+  
+
+  <!-- Social -->
+<meta property="og:title" content="Añadir una marca de agua a una imagen o fotos de documentos personales">
+<meta property="og:url" content="https://picodotdev.github.io/blog-bitix/2026/11/anadir-una-marca-de-agua-a-una-imagen-o-fotos-de-documentos-personales/">
+<meta property="og:image" content="https://picodotdev.github.io/blog-bitix/2026/11/anadir-una-marca-de-agua-a-una-imagen-o-fotos-de-documentos-personales/images/header_hu_32cdc13682c3016d.webp">
+
+<meta property="og:site_name" content="Blog Bitix">
+<meta property="og:description" content="Enviar una foto del DNI para abrir una cuenta o contratar un servicio se ha vuelto algo cotidiano, pero cada copia que entregamos puede acabar en manos equivocadas tras una filtración. Una simple marca de agua dificulta su reutilización y ayuda a identificar el origen de la fuga. En este artículo vemos cómo añadir una marca de agua a una imagen en GNU/Linux con ImageMagick y un script de Bash. ¿Sabes dónde acabará la copia de tu DNI que acabas de enviar? Con ImageMagick y unas líneas de Bash puedes marcarla antes de entregarla, para dificultar su uso fraudulento y rastrear una posible filtración. &hellip;">
+<meta property="og:type" content="article">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta property="twitter:image" content="https://picodotdev.github.io/blog-bitix/2026/11/anadir-una-marca-de-agua-a-una-imagen-o-fotos-de-documentos-personales/images/header_hu_32cdc13682c3016d.webp">
+
+<meta name="twitter:site" content="">
+<meta name="twitter:title" content="Añadir una marca de agua a una imagen o fotos de documentos personales">
+<meta name="twitter:description" content="Enviar una foto del DNI para abrir una cuenta o contratar un servicio se ha vuelto algo cotidiano, pero cada copia que entregamos puede acabar en manos equivocadas tras una filtración. Una simple marca de agua dificulta su reutilización y ayuda a identificar el origen de la fuga. En este artículo vemos cómo añadir una marca de agua a una imagen en GNU/Linux con ImageMagick y un script de Bash. ¿Sabes dónde acabará la copia de tu DNI que acabas de enviar? Con ImageMagick y unas líneas de Bash puedes marcarla antes de entregarla, para dificultar su uso fraudulento y rastrear una posible filtración. &hellip;">
+<meta name="twitter:creator" content="">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://picodotdev.github.io/blog-bitix/2026/11/anadir-una-marca-de-agua-a-una-imagen-o-fotos-de-documentos-personales/"
+    },
+    "headline": "Añadir una marca de agua a una imagen o fotos de documentos personales",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://picodotdev.github.io/blog-bitix/2026/11/anadir-una-marca-de-agua-a-una-imagen-o-fotos-de-documentos-personales/images/header_hu_32cdc13682c3016d.webp"
+        
+      },
+    "datePublished": "2026-11-27T18:00:00+02:00",
+    "dateModified": "2026-11-27T18:00:00+02:00",
+    "inLanguage": "es",
+    
+    "wordCount": "792",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": {
+        "@type": "Person",
+        "name": "picodotdev",
+        "description": "I ♥ Java, GNU/Linux and libre software.",
+        "url": ""
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Blog Bitix",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://picodotdev.github.io/blog-bitix/assets/images/blog-bitix.svg"
+        }
+    },
+    "description": "Enviar una foto del DNI para abrir una cuenta o contratar un servicio se ha vuelto algo cotidiano, pero cada copia que entregamos puede acabar en manos equivocadas tras una filtración. Una simple marca de agua dificulta su reutilización y ayuda a identificar el origen de la fuga. En este artículo vemos cómo añadir una marca de agua a una imagen en GNU/Linux con ImageMagick y un script de Bash. ¿Sabes dónde acabará la copia de tu DNI que acabas de enviar? Con ImageMagick y unas líneas de Bash puedes marcarla antes de entregarla, para dificultar su uso fraudulento y rastrear una posible filtración."
+}
+  </script>
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Blog Bitix",
+    "description": "Blog sobre el lenguaje de programación Java y la distribución GNU/Linux que uso habitualmente, Arch Linux, lo que aprendo sobre el software libre, la programación web y otros temas relacionados con la tecnología y la informática. El contenido puede contener trazas de asuntos fuera de tema y estar asistido por IA.",
+    "url": "https://picodotdev.github.io/blog-bitix/",
+    "logo": {
+        "@type": "ImageObject",
+        "url": "https://picodotdev.github.io/blog-bitix/assets/images/blog-bitix.svg"
+    }
+}
+  </script>
+
+  <!-- css -->
+  <link rel="preload" href="/blog-bitix/assets/libs/bootstrap-5.3.2-dist/css/bootstrap.min.css" as="style">
+  <link rel="preload" href="/blog-bitix/assets/libs/bootstrap-icons-1.11.3/font/bootstrap-icons.css" as="style">
+  <link rel="preload" href="/blog-bitix/assets/libs/Gallery-3.4.0/css/blueimp-gallery.min.css" as="style">
+  <link rel="stylesheet" type="text/css" href="/blog-bitix/assets/libs/bootstrap-5.3.2-dist/css/bootstrap.min.css" media="all">
+  <link rel="stylesheet" type="text/css" href="/blog-bitix/assets/libs/bootstrap-icons-1.11.3/font/bootstrap-icons.css" media="all">
+  <link rel="stylesheet" type="text/css" href="/blog-bitix/assets/libs/Gallery-3.4.0/css/blueimp-gallery.min.css" media="all">
+  <!-- theme -->
+  <link rel="preload" href="/blog-bitix/assets/css/syntax.css" as="style">
+  <link rel="preload" href="/blog-bitix/assets/css/main.css" as="style">
+  <link rel="stylesheet" type="text/css" href="/blog-bitix/assets/css/syntax.css" media="all">
+  <link rel="stylesheet" type="text/css" href="/blog-bitix/assets/css/main.css" media="all">
+
+  <!-- javascript -->
+  <link rel="preload" href="/blog-bitix/assets/js/main.js" as="script">
+  <script type="text/javascript" src="/blog-bitix/assets/js/require-config.js" defer></script>
+  <script type="text/javascript" src="/blog-bitix/assets/libs/require.js" data-main="/blog-bitix/assets/js/main" defer></script>
+
+  
+  
+  <script type="text/javascript" src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" async></script>
+<script>
+    window.googletag = window.googletag || {cmd: []};
+    googletag.cmd.push(function() {
+      
+      
+      
+      
+      
+      var headerSlot = googletag.defineSlot('/23054707577/ZH9HsBYd', [[980, 280], [728, 280], [300, 250], [250, 250]], 'div-gpt-ad-1705154566741-0').addService(googletag.pubads());
+      var footerSlot = googletag.defineSlot('/23054707577/ankvbP5Z', [[250, 250], [300, 250], [728, 280], [980, 280]], 'div-gpt-ad-1729812526422-0').addService(googletag.pubads());
+      var articleSlot = googletag.defineSlot('/23054707577/etaEP84a', [[728, 90], [468, 90], [300, 90]], 'div-gpt-ad-1705154918797-0').addService(googletag.pubads());
+      var sidebarLeftSlot = googletag.defineSlot('/23054707577/s42YszNi', [[300, 600], [250, 600], [160, 600]], 'div-gpt-ad-1705605693502-0').addService(googletag.pubads());
+      var sidebarRightSlot = googletag.defineSlot('/23054707577/GrHBPdvN', [[300, 600], [250, 600], [160, 600]], 'div-gpt-ad-1705155070019-0').addService(googletag.pubads());
+
+      var headerMapping = googletag.sizeMapping()
+        .addSize([1025, 0], [[980, 280]])
+        .addSize([770, 0], [[728, 280]])
+        .addSize([335, 0], [[300, 250], [250, 250]])
+        .addSize([0, 0], [[300, 250], [250, 250]])
+        .build();
+      var footerMapping = googletag.sizeMapping()
+        .addSize([1025, 0], [[980, 280]])
+        .addSize([770, 0], [[728, 280]])
+        .addSize([335, 0], [[300, 250], [250, 250]])
+        .addSize([0, 0], [[300, 250], [250, 250]])
+        .build();
+      var articleMapping = googletag.sizeMapping()
+        .addSize([770, 0], [[728, 90]])
+        .addSize([0, 0], [[468, 90], [300, 90]])
+        .build();
+      var sidebarLeftMapping = googletag.sizeMapping()
+        .addSize([1750, 0], [[300, 600]])
+        .addSize([0, 0], [])
+        .build();
+      var sidebarRightMapping = googletag.sizeMapping()
+        .addSize([1440, 0], [[300, 600]])
+        .addSize([1366, 0], [[250, 600]])
+        .addSize([1280, 0], [[160, 600]])
+        .addSize([0, 0], [])
+        .build();
+
+      headerSlot.defineSizeMapping(headerMapping);
+      footerSlot.defineSizeMapping(footerMapping);
+      articleSlot.defineSizeMapping(articleMapping);
+      sidebarLeftSlot.defineSizeMapping(sidebarLeftMapping);
+      sidebarRightSlot.defineSizeMapping(sidebarRightMapping);
+
+      googletag.pubads().enableSingleRequest();
+      googletag.enableServices();
+    });
+</script>
+
+  
+  
+
+</head>
+<body>
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        
+
+
+
+
+
+<header>
+  <div class="row">
+    <div class="col-12 col-lg-4"></div>
+    <div class="col-12 col-lg-4">
+      <span class="title"><a href="https://picodotdev.github.io/blog-bitix/">Blog Bitix</a></span>
+      <div class="links">
+        
+          <a href="https://picodotdev.github.io/blog-bitix/index.xml" title="¡Suscríbete a Blog Bitix!"><img src="/blog-bitix/assets/images/rss.svg" width="50" height="50" class="icon" alt="rss"></a>
+        
+        
+        
+          <a href="https://github.com/picodotdev/blog-ejemplos/" title="¡Obtén el código fuente de los ejemplos!"><img src="/blog-bitix/assets/images/github.svg" width="50" height="50" class="icon" alt="github"></a>
+        
+        
+        
+      </div>
+    </div>
+    <div class="col-12 col-lg-4 text-center">
+      <form name="query" class="form-inline search" onsubmit="return false;">
+        <div class="input-group">
+          <input type="text" name="q" class="form-control" placeholder="Buscar en Blog Bitix" aria-label="Buscar en Blog Bitix">
+        </div>
+      </form>
+      <form name="search" action="https://duckduckgo.com/" method="get" class="hidden" data-site="https://picodotdev.github.io/blog-bitix/">
+        <input type="hidden" name="q" value="">
+      </form>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12">
+      
+<nav class="nav nav-pills nav-fill">
+  <a href="/blog-bitix/tags/java/" class="nav-item nav-link">Java</a>
+  <a href="/blog-bitix/tags/gnu-linux/" class="nav-item nav-link">GNU/Linux</a>
+  <a href="/blog-bitix/tags/javascript/" class="nav-item nav-link">JavaScript</a>
+  <a href="/blog-bitix/tags/tapestry/" class="nav-item nav-link">Tapestry</a>
+  <a href="/blog-bitix/archive/" class="nav-item nav-link">Archivo y hemeroteca</a>
+  <a href="/blog-bitix/pages/links/" class="nav-item nav-link">Enlaces</a>
+  <a href="/blog-bitix/pages/about/" class="nav-item nav-link">Acerca de...</a>
+  
+</nav>
+
+    </div>
+  </div>
+</header> 
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12 adblock-container-billboard mt-3 mb-3 p-0">
+        
+<div id='div-gpt-ad-1705154566741-0' style='min-width: 250px; min-height: 250px;'>
+  <script>
+    googletag.cmd.push(function() { googletag.display('div-gpt-ad-1705154566741-0'); });
+  </script>
+</div>
+      </div>
+    </div>
+    
+    <div class="row page-header">
+      <div class="col-12">
+        <img src="/blog-bitix/2026/11/anadir-una-marca-de-agua-a-una-imagen-o-fotos-de-documentos-personales/images/header_hu_6ca999987e2e158a.webp" width="1040" height="300" alt="Cabecera" title="Cabecera" class="" loading="false">
+      </div>
+    </div>
+    
+    <div class="row">
+      <div class="col-12">
+        <div class="adblock-container-sidebar">
+          <div class="adblock-container-sidebar-left"></div>
+          <div class="adblock-container-sidebar-right">
+            
+<div id='div-gpt-ad-1705155070019-0' style='min-width: 160px; min-height: 600px;'>
+  <script>
+    googletag.cmd.push(function() { googletag.display('div-gpt-ad-1705155070019-0'); });
+  </script>
+</div>
+          </div>
+        </div>
+        
+
+
+<article>
+    <h1>Añadir una marca de agua a una imagen o fotos de documentos personales</h1>
+    <p class="information">
+      
+        Escrito por
+       
+      <span>picodotdev</span> el <time>27/11/2026</time>.
+      
+        <br>
+        <i class="bi bi-tag"></i>
+        
+          <a href="/blog-bitix/tags/gnu-linux/">gnu-linux</a>
+        
+          <a href="/blog-bitix/tags/planeta-codigo/">planeta-codigo</a>
+        
+      
+      <br>
+      <i class="bi bi-link-45deg"></i>
+      <a href="/blog-bitix/2026/11/anadir-una-marca-de-agua-a-una-imagen-o-fotos-de-documentos-personales/">Enlace permanente</a>
+      
+        <i class="bi bi-chat"></i>
+        <a href="/blog-bitix/2026/11/anadir-una-marca-de-agua-a-una-imagen-o-fotos-de-documentos-personales/#comments">Comentarios</a>
+      
+    </p>
+
+    
+      <p class="summary">Enviar una foto del DNI para abrir una cuenta o contratar un servicio se ha vuelto algo cotidiano, pero cada copia que entregamos puede acabar en manos equivocadas tras una filtración. Una simple marca de agua dificulta su reutilización y ayuda a identificar el origen de la fuga. En este artículo vemos cómo añadir una marca de agua a una imagen en GNU/Linux con ImageMagick y un script de Bash. ¿Sabes dónde acabará la copia de tu DNI que acabas de enviar? Con ImageMagick y unas líneas de Bash puedes marcarla antes de entregarla, para dificultar su uso fraudulento y rastrear una posible filtración.</p>
+    
+    
+
+    
+      <div class="adblock-container-leaderboard mt-3 mb-3 p-0">
+      
+<div id='div-gpt-ad-1705154918797-0' style='min-width: 300px; min-height: 90px;'>
+  <script>
+    googletag.cmd.push(function() { googletag.display('div-gpt-ad-1705154918797-0'); });
+  </script>
+</div>
+      </div>
+    
+
+    <div class="content">
+      
+
+
+      
+      <div class="logotypes">
+<p><img src="/blog-bitix/assets/images/logotypes/linux.svg" width="200" height="232" alt="Linux" title="Linux" class="" loading="false"></p>
+</div>
+<p>Es ya habitual hacer gran cantidad de trámites a través de internet y las sedes electrónicas que las administraciones o empresas ponen a disposición de los ciudadanos o clientes, trámites como la apertura de cuentas en bancos o contratación de servicios con implicaciones legales.</p>
+<p>Uno de los puntos clave de la oferta de estos servicios es la identificación. El documento más importante para la identificación en España tradicionalmente ha sido el Documento Nacional de Identidad o DNI emitido por el estado para cada uno de los ciudadanos.</p>
+<p>Ya son varios de esos trámites administrativos que se solicita una copia digital del DNI y una copia digital de la firma manuscrita y dado que estos dos elementos pueden utilizarse para importantes trámites son datos altamente sensibles en materia de información personal.</p>
+<p>Con un móvil es fácil hacer una foto y tener una versión digital de cualquier documento y tan fácil como hacer una foto es hacer una copia una vez digitalizada. Al mismo tiempo no son pocos los fallos de seguridad y ataques que tienen los sistemas de numerosas empresas.</p>
+<p>Todo esto en conjunto implica que el mundo digital e internet tiene riesgos ante los cuales hay que tomar medidas.</p>
+<p>Por el lado de las empresas, una medida es solicitar únicamente los datos personales imprescindibles para el trámite. Al mismo tiempo los sistemas tienen que adoptar medidas de identificación, donde una versión digital del DNI puede no ser suficiente para identificar a un usuario. Adoptar medidas de seguridad en los sistemas para cifrar información y con un segundo factor de autenticación para medidas adicionales a las contraseñas, las que utilizan algunos usuarios son fáciles de romper. Así como verificación de correos electrónicos y teléfonos móviles.</p>
+<ul>
+<li><a href="https://picodotdev.github.io/blog-bitix/2016/11/guardar-contrasenas-de-forma-segura-con-keepassxc/">Guardar contraseñas de forma segura con KeePassXC</a></li>
+</ul>
+<p>Por el lado de los usuarios están añadir marcas de agua a esos documentos para que en caso de que sean objeto de una filtración de datos dificultar su utilización o conocer cuál ha sido el origen de la filtración.</p>
+<h2 id="añadir-marcas-de-agua-a-una-imagen">Añadir marcas de agua a una imagen</h2>
+<p>En <a href="https://www.gnu.org/">GNU</a>/<a href="https://www.linux.com/">Linux</a> con <a href="https://www.imagemagick.org">ImageMagick</a> es fácil añadir una marca de agua con un texto a una imagen con un comando. Por ejemplo, incluir un texto con el nombre de la empresa al que se le entrega la versión digital del documento.</p>
+<p>Con este comando se compone una marca de agua con el texto repartido sobre toda la imagen y el texto en diagonal.</p>
+<div class="code">
+    <div class="highlight"><div class="chroma">&#10;<table class="lntable"><tr><td class="lntd">&#10;<pre tabindex="0" class="chroma"><code><span class="lnt">1&#10;</span><span class="lnt">2&#10;</span><span class="lnt">3&#10;</span></code></pre></td>&#10;<td class="lntd">&#10;<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="cp">#!/usr/bin/env bash&#10;</span></span></span><span class="line"><span class="cl">&#10;</span></span><span class="line"><span class="cl">magick -background none -fill <span class="s1">&#39;#ffffff90&#39;</span> -font <span class="s1">&#39;Adwaita-Sans-Bold&#39;</span> -pointsize <span class="m">24</span> label:<span class="s1">&#39;Empresa 2026-01&#39;</span> -rotate -30 +repage -bordercolor none -border <span class="m">20</span> miff:- <span class="p">|</span> magick composite -tile - dni.webp dni-watermark.webp</span></span></code></pre></td></tr></table>&#10;</div>&#10;</div>
+    <div class="highlight-meta">
+        <span>watermark-1.sh</span>
+    </div>
+</div>
+<p>Este otro script de bash añade la marca de agua no solo sobre la superficie de la imagen, también sobre los bordes de la imagen.</p>
+<div class="code">
+    <div class="highlight"><div class="chroma">&#10;<table class="lntable"><tr><td class="lntd">&#10;<pre tabindex="0" class="chroma"><code><span class="lnt"> 1&#10;</span><span class="lnt"> 2&#10;</span><span class="lnt"> 3&#10;</span><span class="lnt"> 4&#10;</span><span class="lnt"> 5&#10;</span><span class="lnt"> 6&#10;</span><span class="lnt"> 7&#10;</span><span class="lnt"> 8&#10;</span><span class="lnt"> 9&#10;</span><span class="lnt">10&#10;</span><span class="lnt">11&#10;</span><span class="lnt">12&#10;</span><span class="lnt">13&#10;</span><span class="lnt">14&#10;</span><span class="lnt">15&#10;</span><span class="lnt">16&#10;</span><span class="lnt">17&#10;</span><span class="lnt">18&#10;</span><span class="lnt">19&#10;</span><span class="lnt">20&#10;</span><span class="lnt">21&#10;</span><span class="lnt">22&#10;</span><span class="lnt">23&#10;</span><span class="lnt">24&#10;</span><span class="lnt">25&#10;</span><span class="lnt">26&#10;</span><span class="lnt">27&#10;</span><span class="lnt">28&#10;</span><span class="lnt">29&#10;</span><span class="lnt">30&#10;</span><span class="lnt">31&#10;</span><span class="lnt">32&#10;</span><span class="lnt">33&#10;</span><span class="lnt">34&#10;</span><span class="lnt">35&#10;</span><span class="lnt">36&#10;</span><span class="lnt">37&#10;</span><span class="lnt">38&#10;</span><span class="lnt">39&#10;</span><span class="lnt">40&#10;</span><span class="lnt">41&#10;</span><span class="lnt">42&#10;</span><span class="lnt">43&#10;</span><span class="lnt">44&#10;</span><span class="lnt">45&#10;</span><span class="lnt">46&#10;</span></code></pre></td>&#10;<td class="lntd">&#10;<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="cp">#!/usr/bin/env bash&#10;</span></span></span><span class="line"><span class="cl">&#10;</span></span><span class="line"><span class="cl"><span class="nb">set</span> -euo pipefail&#10;</span></span><span class="line"><span class="cl">&#10;</span></span><span class="line"><span class="cl"><span class="nv">FONT</span><span class="o">=</span><span class="si">${</span><span class="nv">FONT</span><span class="k">:-</span><span class="nv">Adwaita</span><span class="p">-Sans-Bold</span><span class="si">}</span> &#10;</span></span><span class="line"><span class="cl"><span class="nv">PAD</span><span class="o">=</span><span class="si">${</span><span class="nv">PAD</span><span class="k">:-</span><span class="nv">20</span><span class="si">}</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  <span class="c1"># distancia en px al borde de la imagen</span>&#10;</span></span><span class="line"><span class="cl"><span class="nv">GAP</span><span class="o">=</span><span class="si">${</span><span class="nv">GAP</span><span class="k">:-</span><span class="nv">40</span><span class="si">}</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  <span class="c1"># separación en px entre textos del borde</span>&#10;</span></span><span class="line"><span class="cl"><span class="nv">TILE_COLOR</span><span class="o">=</span><span class="si">${</span><span class="nv">TILE_COLOR</span><span class="k">:-</span><span class="s1">&#39;#ffffff80&#39;</span><span class="si">}</span>   <span class="c1"># marca en mosaico (RRGGBBAA)</span>&#10;</span></span><span class="line"><span class="cl"><span class="nv">EDGE_COLOR</span><span class="o">=</span><span class="si">${</span><span class="nv">EDGE_COLOR</span><span class="k">:-</span><span class="s1">&#39;#ffffff80&#39;</span><span class="si">}</span>   <span class="c1"># marca de los bordes</span>&#10;</span></span><span class="line"><span class="cl">&#10;</span></span><span class="line"><span class="cl"><span class="nv">TEXT</span><span class="o">=</span><span class="nv">$1</span><span class="p">;</span> <span class="nb">shift</span>&#10;</span></span><span class="line"><span class="cl"><span class="nv">COMMAND</span><span class="o">=</span><span class="k">$(</span><span class="nb">command</span> -v magick <span class="o">||</span> <span class="nb">command</span> -v convert<span class="k">)</span>&#10;</span></span><span class="line"><span class="cl">&#10;</span></span><span class="line"><span class="cl"><span class="k">for</span> img in <span class="s2">&#34;</span><span class="nv">$@</span><span class="s2">&#34;</span><span class="p">;</span> <span class="k">do</span>&#10;</span></span><span class="line"><span class="cl">  <span class="nb">read</span> -r W H &lt; &lt;<span class="o">(</span><span class="s2">&#34;</span><span class="nv">$COMMAND</span><span class="s2">&#34;</span> <span class="s2">&#34;</span><span class="nv">$img</span><span class="s2">[0]&#34;</span> -auto-orient -format <span class="s1">&#39;%w %h\n&#39;</span> info:<span class="o">)</span>&#10;</span></span><span class="line"><span class="cl">  <span class="nv">size</span><span class="o">=</span><span class="k">$((</span> W <span class="o">/</span> <span class="m">40</span> &gt; <span class="m">12</span> ? W <span class="o">/</span> <span class="m">40</span> : <span class="m">12</span> <span class="k">))</span>&#10;</span></span><span class="line"><span class="cl">&#10;</span></span><span class="line"><span class="cl">  <span class="c1"># Tamaño de una repetición del texto del borde (texto + separación)</span>&#10;</span></span><span class="line"><span class="cl">  <span class="nb">read</span> -r tw th &lt; &lt;<span class="o">(</span><span class="s2">&#34;</span><span class="nv">$COMMAND</span><span class="s2">&#34;</span> -pointsize <span class="s2">&#34;</span><span class="nv">$size</span><span class="s2">&#34;</span> -font <span class="s2">&#34;</span><span class="nv">$FONT</span><span class="s2">&#34;</span> label:<span class="s2">&#34;</span><span class="nv">$TEXT</span><span class="s2">&#34;</span> -bordercolor none -border <span class="s2">&#34;</span><span class="k">$((</span>GAP <span class="o">/</span> <span class="m">2</span><span class="k">))</span><span class="s2">x0&#34;</span> -format <span class="s1">&#39;%w %h\n&#39;</span> info:<span class="o">)</span>&#10;</span></span><span class="line"><span class="cl">&#10;</span></span><span class="line"><span class="cl">  <span class="c1"># Longitud útil de cada borde, dejando libres las esquinas</span>&#10;</span></span><span class="line"><span class="cl">  <span class="nv">lw</span><span class="o">=</span><span class="k">$((</span> W <span class="o">-</span> <span class="m">2</span> <span class="o">*</span> <span class="o">(</span>PAD <span class="o">+</span> th<span class="o">)</span> <span class="k">))</span>&#10;</span></span><span class="line"><span class="cl">  <span class="nv">lh</span><span class="o">=</span><span class="k">$((</span> H <span class="o">-</span> <span class="m">2</span> <span class="o">*</span> <span class="o">(</span>PAD <span class="o">+</span> th<span class="o">)</span> <span class="k">))</span>&#10;</span></span><span class="line"><span class="cl">  <span class="nv">nw</span><span class="o">=</span><span class="k">$((</span> lw <span class="o">/</span> tw <span class="k">))</span><span class="p">;</span> <span class="nv">nh</span><span class="o">=</span><span class="k">$((</span> lh <span class="o">/</span> tw <span class="k">))</span>&#10;</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="o">((</span> nw &lt; <span class="m">1</span> <span class="o">||</span> nh &lt; <span class="m">1</span> <span class="o">))</span><span class="p">;</span> <span class="k">then</span>&#10;</span></span><span class="line"><span class="cl">&nbsp;&nbsp;&nbsp;&nbsp;<span class="nb">echo</span> <span class="s2">&#34;</span><span class="nv">$img</span><span class="s2">: el texto no cabe, reduce PAD o el texto&#34;</span> &gt;<span class="p">&amp;</span><span class="m">2</span>&#10;</span></span><span class="line"><span class="cl">&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">continue</span>&#10;</span></span><span class="line"><span class="cl">  <span class="k">fi</span>&#10;</span></span><span class="line"><span class="cl">&#10;</span></span><span class="line"><span class="cl">  <span class="s2">&#34;</span><span class="nv">$COMMAND</span><span class="s2">&#34;</span> <span class="s2">&#34;</span><span class="nv">$img</span><span class="s2">&#34;</span> -auto-orient -font <span class="s2">&#34;</span><span class="nv">$FONT</span><span class="s2">&#34;</span> <span class="se">\&#10;</span></span></span><span class="line"><span class="cl">&nbsp;&nbsp;&nbsp;&nbsp;<span class="se">\(</span> -background none -fill <span class="s2">&#34;</span><span class="nv">$TILE_COLOR</span><span class="s2">&#34;</span> -pointsize <span class="s2">&#34;</span><span class="nv">$size</span><span class="s2">&#34;</span> label:<span class="s2">&#34;</span><span class="nv">$TEXT</span><span class="s2">&#34;</span> <span class="se">\&#10;</span></span></span><span class="line"><span class="cl">&nbsp;&nbsp;&nbsp;&nbsp;   -rotate -30 +repage -bordercolor none -border <span class="s2">&#34;</span><span class="nv">$size</span><span class="s2">&#34;</span> <span class="se">\&#10;</span></span></span><span class="line"><span class="cl">&nbsp;&nbsp;&nbsp;&nbsp;   -write mpr:tile +delete <span class="se">\)</span> <span class="se">\&#10;</span></span></span><span class="line"><span class="cl">&nbsp;&nbsp;&nbsp;&nbsp;<span class="se">\(</span> +clone -alpha <span class="nb">set</span> -fill mpr:tile -draw <span class="s1">&#39;color 0,0 reset&#39;</span> <span class="se">\)</span> -composite <span class="se">\&#10;</span></span></span><span class="line"><span class="cl">&nbsp;&nbsp;&nbsp;&nbsp;<span class="se">\(</span> -background none -fill <span class="s2">&#34;</span><span class="nv">$EDGE_COLOR</span><span class="s2">&#34;</span> -pointsize <span class="s2">&#34;</span><span class="nv">$size</span><span class="s2">&#34;</span> label:<span class="s2">&#34;</span><span class="nv">$TEXT</span><span class="s2">&#34;</span> <span class="se">\&#10;</span></span></span><span class="line"><span class="cl">&nbsp;&nbsp;&nbsp;&nbsp;   -bordercolor none -border <span class="s2">&#34;</span><span class="k">$((</span>GAP <span class="o">/</span> <span class="m">2</span><span class="k">))</span><span class="s2">x0&#34;</span> -write mpr:edge +delete <span class="se">\)</span> <span class="se">\&#10;</span></span></span><span class="line"><span class="cl">&nbsp;&nbsp;&nbsp;&nbsp;<span class="se">\(</span> mpr:edge -duplicate <span class="s2">&#34;</span><span class="k">$((</span>nw <span class="o">-</span> <span class="m">1</span><span class="k">))</span><span class="s2">&#34;</span> +append +repage <span class="se">\)</span> <span class="se">\&#10;</span></span></span><span class="line"><span class="cl">&nbsp;&nbsp;&nbsp;&nbsp;   -gravity north -geometry <span class="s2">&#34;+0+</span><span class="nv">$PAD</span><span class="s2">&#34;</span> -composite <span class="se">\&#10;</span></span></span><span class="line"><span class="cl">&nbsp;&nbsp;&nbsp;&nbsp;<span class="se">\(</span> mpr:edge -duplicate <span class="s2">&#34;</span><span class="k">$((</span>nw <span class="o">-</span> <span class="m">1</span><span class="k">))</span><span class="s2">&#34;</span> +append +repage <span class="se">\)</span> <span class="se">\&#10;</span></span></span><span class="line"><span class="cl">&nbsp;&nbsp;&nbsp;&nbsp;   -gravity south -geometry <span class="s2">&#34;+0+</span><span class="nv">$PAD</span><span class="s2">&#34;</span> -composite <span class="se">\&#10;</span></span></span><span class="line"><span class="cl">&nbsp;&nbsp;&nbsp;&nbsp;<span class="se">\(</span> mpr:edge -duplicate <span class="s2">&#34;</span><span class="k">$((</span>nh <span class="o">-</span> <span class="m">1</span><span class="k">))</span><span class="s2">&#34;</span> +append -rotate -90 +repage <span class="se">\)</span> <span class="se">\&#10;</span></span></span><span class="line"><span class="cl">&nbsp;&nbsp;&nbsp;&nbsp;   -gravity west -geometry <span class="s2">&#34;+</span><span class="nv">$PAD</span><span class="s2">+0&#34;</span> -composite <span class="se">\&#10;</span></span></span><span class="line"><span class="cl">&nbsp;&nbsp;&nbsp;&nbsp;<span class="se">\(</span> mpr:edge -duplicate <span class="s2">&#34;</span><span class="k">$((</span>nh <span class="o">-</span> <span class="m">1</span><span class="k">))</span><span class="s2">&#34;</span> +append -rotate <span class="m">90</span> +repage <span class="se">\)</span> <span class="se">\&#10;</span></span></span><span class="line"><span class="cl">&nbsp;&nbsp;&nbsp;&nbsp;   -gravity east -geometry <span class="s2">&#34;+</span><span class="nv">$PAD</span><span class="s2">+0&#34;</span> -composite <span class="se">\&#10;</span></span></span><span class="line"><span class="cl">&nbsp;&nbsp;&nbsp;&nbsp;<span class="s2">&#34;</span><span class="si">${</span><span class="nv">img</span><span class="p">%.*</span><span class="si">}</span><span class="s2">-watermark.</span><span class="si">${</span><span class="nv">img</span><span class="p">##*.</span><span class="si">}</span><span class="s2">&#34;</span>&#10;</span></span><span class="line"><span class="cl"><span class="k">done</span></span></span></code></pre></td></tr></table>&#10;</div>&#10;</div>
+    <div class="highlight-meta">
+        <span>watermark-2.sh</span>
+    </div>
+</div>
+<div class="code">
+    <div class="highlight"><div class="chroma">&#10;<table class="lntable"><tr><td class="lntd">&#10;<pre tabindex="0" class="chroma"><code><span class="lnt">1&#10;</span><span class="lnt">2&#10;</span><span class="lnt">3&#10;</span></code></pre></td>&#10;<td class="lntd">&#10;<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="cp">#!/usr/bin/env bash&#10;</span></span></span><span class="line"><span class="cl">&#10;</span></span><span class="line"><span class="cl">./watermark-2.sh <span class="s2">&#34;Empresa 2026-01&#34;</span> dni.webp</span></span></code></pre></td></tr></table>&#10;</div>&#10;</div>
+    <div class="highlight-meta">
+        <span>watermark-2-usage.sh</span>
+    </div>
+</div>
+<div class="media">
+<figure>
+<p><a href="/blog-bitix/2026/11/anadir-una-marca-de-agua-a-una-imagen-o-fotos-de-documentos-personales/images/dni-original_hu_5698c9833823c20c.webp" data-gallery="" title="Ejemplo de DNI original"><img src="/blog-bitix/2026/11/anadir-una-marca-de-agua-a-una-imagen-o-fotos-de-documentos-personales/images/dni-original_hu_6b4533fd20e8c02a.webp" width="300" height="191" alt="Ejemplo de DNI original" title="Ejemplo de DNI original" class="" loading="lazy"></a>
+<a href="/blog-bitix/2026/11/anadir-una-marca-de-agua-a-una-imagen-o-fotos-de-documentos-personales/images/dni-watermark_hu_ca4e8cf44adbfd2f.webp" data-gallery="" title="Ejemplo de DNI con marca de agua"><img src="/blog-bitix/2026/11/anadir-una-marca-de-agua-a-una-imagen-o-fotos-de-documentos-personales/images/dni-watermark_hu_530c9dab98507def.webp" width="300" height="191" alt="Ejemplo de DNI con marca de agua" title="Ejemplo de DNI con marca de agua" class="" loading="lazy"></a></p>
+<figcaption>Ejemplo de DNI original y con marca de agua</figcaption>
+</figure>
+</div>
+<div class="reference">
+    Referencia:<br>
+<ul>
+<li><a href="https://elblogdepicodev.blogspot.com/2011/05/anadir-marcas-de-agua-con-imagemagick.html">Añadir marcas de agua a imágenes con ImageMagick</a></li>
+</ul>
+</div>
+
+    </div>
+
+    <p class="information">
+      
+    </p>
+
+    
+  </article>
+        <div>
+          <hr>
+        </div>
+        
+
+        
+<div class="row">
+  <div class="col-md-12">
+    <div class="sharethis sharethis-text">
+      Comparte el artículo:
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-12">
+    <div class="sharethis sharethis-inline-share-buttons"></div>
+  </div>
+</div>
+
+
+        
+          
+        
+        
+    
+    
+    <div class="row related"><div class="col-12"><p>Artículos relacionados:</p></div></div>
+    <div class="row related">
+        <div class="col-12 col-sm-4">
+            <div class="related-article">
+                
+                <a href="/blog-bitix/2024/02/configurar-gnu-linux-para-usar-forward-dns-y-el-servidor-dns-de-consul/">
+                <img src="/blog-bitix/assets/images/logotypes/hashicorp-consul.svg" width="326" height="125" alt="Configurar GNU/Linux para usar forward DNS y el servidor DNS de Consul" title="Configurar GNU/Linux para usar forward DNS y el servidor DNS de Consul" class="" loading="lazy">
+                <h3>Configurar GNU/Linux para usar forward DNS y el servidor DNS de Consul</h3>
+                </a>
+                
+            </div>
+        </div>
+    
+    
+    
+    
+        <div class="col-12 col-sm-4">
+            <div class="related-article">
+                
+                <a href="/blog-bitix/2024/02/obsidian-una-herramienta-para-almacenar-conocimiento/">
+                <img src="/blog-bitix/assets/images/logotypes/obsidian.svg" width="326" height="125" alt="Obsidian, una herramienta para almacenar conocimiento" title="Obsidian, una herramienta para almacenar conocimiento" class="" loading="lazy">
+                <h3>Obsidian, una herramienta para almacenar conocimiento</h3>
+                </a>
+                
+            </div>
+        </div>
+    
+    
+    
+    
+        <div class="col-12 col-sm-4">
+            <div class="related-article">
+                
+                <a href="/blog-bitix/2023/03/calendario-de-arch-linux-cubo-de-comandos-y-tux-en-papel/">
+                <img src="/blog-bitix/assets/images/logotypes/archlinux.svg" width="326" height="125" alt="Calendario de Arch Linux, cubo de comandos y Tux en papel" title="Calendario de Arch Linux, cubo de comandos y Tux en papel" class="" loading="lazy">
+                <h3>Calendario de Arch Linux, cubo de comandos y Tux en papel</h3>
+                </a>
+                
+            </div>
+        </div>
+    </div>
+    
+    
+    <div class="row related">
+        <div class="col-12 col-sm-4">
+            <div class="related-article">
+                
+                <a href="/blog-bitix/2023/01/los-juegos-de-epic-games-y-gog-en-gnu-linux-con-el-lanzador-heroic-games-laucher/">
+                <img src="/blog-bitix/2023/01/los-juegos-de-epic-games-y-gog-en-gnu-linux-con-el-lanzador-heroic-games-laucher/images/heroic-games-launcher-1_hu_31041cbad7679a6b.webp" width="326" height="125" alt="Los juegos de Epic Games y GOG en GNU/Linux con el lanzador Heroic Games Laucher" title="Los juegos de Epic Games y GOG en GNU/Linux con el lanzador Heroic Games Laucher" class="" loading="lazy">
+                <h3>Los juegos de Epic Games y GOG en GNU/Linux con el lanzador Heroic Games Laucher</h3>
+                </a>
+                
+            </div>
+        </div>
+    
+    
+    
+    
+        <div class="col-12 col-sm-4">
+            <div class="related-article">
+                
+                <a href="/blog-bitix/2023/01/construir-desplegar-y-observar-aplicaciones-de-forma-uniforme-con-waypoint/">
+                <img src="/blog-bitix/assets/images/logotypes/hashicorp-waypoint.svg" width="326" height="125" alt="Construir, desplegar y observar aplicaciones de forma uniforme con Waypoint" title="Construir, desplegar y observar aplicaciones de forma uniforme con Waypoint" class="" loading="lazy">
+                <h3>Construir, desplegar y observar aplicaciones de forma uniforme con Waypoint</h3>
+                </a>
+                
+            </div>
+        </div>
+    
+    
+    
+    
+        <div class="col-12 col-sm-4">
+            <div class="related-article">
+                
+                <a href="/blog-bitix/2022/11/programas-para-crear-maquinas-virtuales-y-virtualizar-sistemas/">
+                <img src="/blog-bitix/2022/11/programas-para-crear-maquinas-virtuales-y-virtualizar-sistemas/images/cajas-1_hu_7c2b4ea099ec747e.webp" width="326" height="125" alt="Programas para crear máquinas virtuales y virtualizar sistemas" title="Programas para crear máquinas virtuales y virtualizar sistemas" class="" loading="lazy">
+                <h3>Programas para crear máquinas virtuales y virtualizar sistemas</h3>
+                </a>
+                
+            </div>
+        </div>
+    </div>
+    
+
+        <div class="row">
+          <div class="col-12 adblock-container-billboard mt-3 mb-3 p-0">
+            <span id="pageBottom"></span>
+            
+<div id='div-gpt-ad-1705154566741-0' style='min-width: 250px; min-height: 250px;'>
+  <script>
+    googletag.cmd.push(function() { googletag.display('div-gpt-ad-1705154566741-0'); });
+  </script>
+</div>
+          </div>
+        </div>
+        
+  <div class="row">
+    <div class="col-md-12">
+      <span id="comments"></span>
+      <div id="disqus_thread"></div>
+    </div>
+  </div>
+
+  <script type="text/javascript" async>
+    var disqus_shortname = 'blog-bitix';
+    var disqus_identifier = 'blog-bitix-740';
+    var disqus_url = 'https:\/\/picodotdev.github.io\/blog-bitix\/2026\/11\/anadir-una-marca-de-agua-a-una-imagen-o-fotos-de-documentos-personales\/';
+    var disqus_script = 'embed.js';
+  </script>
+
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <hr>
+      </div>
+    </div>
+    
+
+
+
+
+
+<footer>
+  <div class="row">
+    <div class="col-12 col-sm-4">
+      <p><strong>Blog Bitix</strong></p>
+      <p>Blog sobre el lenguaje de programación Java y la distribución GNU/Linux que uso habitualmente, Arch Linux, lo que aprendo sobre el software libre, la programación web y otros temas relacionados con la tecnología y la informática. El contenido puede contener trazas de asuntos fuera de tema y estar asistido por IA.</p>
+      <p>Publicaba de uno a tres artículos únicos a la semana desde el año 2010.</p>
+    </div>
+    <div class="col-12 col-sm-4 text-center menu">
+      <ul class="list-unstyled">
+        <li><a href="/blog-bitix/tags/java/">Java</a></li>
+        <li><a href="/blog-bitix/tags/gnu-linux/">GNU/Linux</a></li>
+        <li><a href="/blog-bitix/tags/javascript/">JavaScript</a></li>
+        <li><a href="/blog-bitix/tags/tapestry/">Tapestry</a></li>
+        <li><a href="/blog-bitix/archive/">Archivo y hemeroteca</a></li>
+        <li><a href="/blog-bitix/pages/links/">Enlaces</a></li>
+        <li><a href="/blog-bitix/pages/advertising/">Advertising</a></li>
+        <li><a href="/blog-bitix/pages/advertising/">Publicidad</a></li>
+        <li><a href="/blog-bitix/pages/donate/">Donaciones</a></li>
+        <li><a href="/blog-bitix/pages/privacy/">Política de privacidad</a></li>
+        <li><a href="/blog-bitix/pages/about/">Acerca de...</a></li>
+        
+      </ul>
+    </div>
+    <div class="col-12 col-sm-4 text-center links">
+      
+        <a href="https://picodotdev.github.io/blog-bitix/index.xml" title="¡Suscríbete a Blog Bitix!"><img src="/blog-bitix/assets/images/rss.svg" width="50" height="50" class="icon" alt="rss"></a>
+      
+      
+      
+      
+        <a href="https://github.com/picodotdev/blog-ejemplos/" title="¡Obtén el código fuente de los ejemplos!"><img src="/blog-bitix/assets/images/github.svg" width="50" height="50" class="icon" alt="github"></a>
+      
+      
+      
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12">
+      Copyleft <span class="copyleft">&copy;</span> 2026 - <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow"><img src="https://licensebuttons.net/l/by-sa/4.0/80x15.png" width="80" height="15" alt="Creative Commons License" title="Creative Commons License"></a><br />
+      <a href="https://www.planetacodigo.com/" rel="nofollow"><img src="/blog-bitix/assets/images/planeta-codigo.png" width="80" height="15" alt="Planeta código" title="Planeta código"></a>
+      <br/>
+      <a href="https://picodotdev.github.io/blog-bitix/" rel="nofollow">Blog Bitix</a> by <a href="https://picodotdev.github.io/blog-bitix/">pico.dev</a> is licensed under a <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Reconocimiento-CompartirIgual 4.0 Internacional License</a>.
+      <br/>
+      <span class="credit">Powered by <a href="https://gohugo.io/" rel="nofollow" title="A fast and modern static website engine">Hugo</a> and <a href="https://pages.github.com/" title="Websites for you and your projects">GitHub Pages</a>.</span>
+      <span class="credit">Background patterns from <a href="https://www.toptal.com/designers/subtlepatterns/" rel="nofollow">Subtle Patterns</a>.</span>
+    </div>
+  </div>
+</footer>
+
+  </div>
+  
+<div
+  id="blueimp-gallery"
+  class="blueimp-gallery blueimp-gallery-controls"
+  aria-label="image gallery"
+  aria-modal="true"
+  role="dialog"
+>
+  <div class="slides" aria-live="polite"></div>
+  <h3 class="title"></h3>
+  <span
+    class="prev"
+    aria-controls="blueimp-gallery"
+    aria-label="previous slide"
+    aria-keyshortcuts="ArrowLeft"
+  ></span>
+  <span
+    class="next"
+    aria-controls="blueimp-gallery"
+    aria-label="next slide"
+    aria-keyshortcuts="ArrowRight"
+  ></span>
+  <span
+    class="close"
+    aria-controls="blueimp-gallery"
+    aria-label="close"
+    aria-keyshortcuts="Escape"
+  ></span>
+  <span
+    class="play-pause"
+    aria-controls="blueimp-gallery"
+    aria-label="play slideshow"
+    aria-keyshortcuts="Space"
+    aria-pressed="false"
+    role="button"
+  ></span>
+  <ol class="indicator"></ol>
+</div>
+
+  
+  
+</body>
+</html>
