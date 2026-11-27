@@ -51,6 +51,8 @@ Este otro script de bash añade la marca de agua no solo sobre la superficie de 
 
 {{< code file="watermark-2-usage.sh" language="bash" options="" >}}
 
+La marca de agua es sutil y ligera pero apreciable, ¿una entidad aceptaría este documento con marca de agua? Si la revisión es automática seguramente sí, si la revisión es manual depende de lo estrictos de los protocolos de la identifiación o del agente que lo revisa.
+
 {{< image
     gallery="true"
     image1="image:dni-original.webp" optionsthumb1="300x200" title1="Ejemplo de DNI original"
