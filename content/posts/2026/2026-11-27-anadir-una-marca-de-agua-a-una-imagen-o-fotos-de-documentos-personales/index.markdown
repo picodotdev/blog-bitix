@@ -59,6 +59,17 @@ La marca de agua es sutil y ligera pero apreciable, ¿una entidad aceptaría est
     image2="image:dni-watermark.webp" optionsthumb2="300x200" title2="Ejemplo de DNI con marca de agua"
     caption="Ejemplo de DNI original y con marca de agua" >}}
 
+# Otras medidas, limitar y tapar datos
+
+Además de añadir una marca de agua o como alternativa otras formas de limitar los datos expuestos en el DNI se puede optar por tapar el número de soporte del DNI que identifica la tarjeta física, el CAN utilizado para las lecturas sin contacto o la zona MRZ en el reverso utilizado para la lectura automatizada con reconocimiento de caracteres. 
+
+En España, la AEPD y el RGPD indican que solo se deben pedir datos necesarios y proporcionados. Una empresa que dificulta la baja o pide más de lo necesario puede ser denunciada. Conviene verificar la normativa vigente antes de citarla.
+
+{{< image
+    gallery="true"
+    image1="image:dni-esquema.webp" optionsthumb1="300x200" title1="Esquema del DNI"
+    caption="Esquema del DNI" >}}
+
 {{< reference >}}
 * [Añadir marcas de agua a imágenes con ImageMagick](https://elblogdepicodev.blogspot.com/2011/05/anadir-marcas-de-agua-con-imagemagick.html)
 {{< /reference >}}
