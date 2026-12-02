@@ -37,6 +37,8 @@ Por el lado de las empresas, una medida es solicitar únicamente los datos perso
 
 Por el lado de los usuarios están añadir marcas de agua a esos documentos para que en caso de que sean objeto de una filtración de datos dificultar su utilización o conocer cuál ha sido el origen de la filtración.
 
+{{< tableofcontents >}}
+
 ## Añadir marcas de agua a una imagen
 
 En [GNU][gnu]/[Linux][linux] con [ImageMagick][imagemagick] es fácil añadir una marca de agua con un texto a una imagen con un comando. Por ejemplo, incluir un texto con el nombre de la empresa al que se le entrega la versión digital del documento.
@@ -59,7 +61,7 @@ La marca de agua es sutil y ligera pero apreciable, ¿una entidad aceptaría est
     image2="image:dni-watermark.webp" optionsthumb2="300x200" title2="Ejemplo de DNI con marca de agua"
     caption="Ejemplo de DNI original y con marca de agua" >}}
 
-# Otras medidas, limitar y tapar datos
+## Otras medidas de seguridad
 
 Además de añadir una marca de agua o como alternativa otras formas de limitar los datos expuestos en el DNI se puede optar por tapar el número de soporte del DNI que identifica la tarjeta física, el CAN utilizado para las lecturas sin contacto o la zona MRZ en el reverso utilizado para la lectura automatizada con reconocimiento de caracteres. 
 
