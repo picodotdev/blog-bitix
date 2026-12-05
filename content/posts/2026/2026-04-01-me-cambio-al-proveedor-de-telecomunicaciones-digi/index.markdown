@@ -10,8 +10,8 @@ rss: true
 sharing: true
 comments: true
 promoted: false
-imageHead: "image:header.webp"
-imagePost: "image:header.webp"
+imageHead: "image:header.svg"
+imagePost: "image:header.svg"
 tags: ["opinion"]
 series: ["desempaquetado-otros"]
 summary: "Cunado un proveeedor da buen servicio y te trata bien hace más difícil cambiarse. Por otro lado, como consumidor uno busca lo mejor o más adecuando entre la oferta. Han sido casi 10 años los que he estado en pepephone inicialmente con ADSL luego fibra, inicialmente sin tarifa de datos en el móvil luego con la convergencia entre la fibra y datos, además cliente de pepeenergy. Ahora me cambio a Digi principalmente por el precio, en los primeros dias con Digi todo correcto. A continuación, más detalles."

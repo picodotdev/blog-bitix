@@ -6,6 +6,10 @@
 {{ if (eq $binding "image") }}
     {{- $i := $nil -}}
     {{- $resource := $nil -}}
+    {{- if eq (strings.HasSuffix $value ".svg") true -}}
+        {{- $i = $value -}}
+        {{ $resource = .Page.Resources.GetMatch (print "images/" $i) }}
+    {{- end -}}
     {{- if eq $resource nil -}}
         {{- $i = replace $value ".webp" ".png" -}}
         {{ $resource = .Page.Resources.GetMatch (print "images/" $i) }}
@@ -23,8 +27,10 @@
         {{ errorf "Missing image post: %s" $value }}
     {{ end }}
 
-    {{ $resource1x1 := $resource.Fit "750x750" }}
-    {{ .Scratch.Set "image1x1" $resource1x1.Permalink }}
+    {{ if reflect.IsImageResourceProcessable $resource }}
+        {{ $resource1x1 := $resource.Fit "750x750" }}
+        {{ .Scratch.Set "image1x1" $resource1x1.Permalink }}
+    {{ end }}
 {{ end }}
 {{ if (eq $binding "logotype") }}
     {{ $value1x1 := $value }}

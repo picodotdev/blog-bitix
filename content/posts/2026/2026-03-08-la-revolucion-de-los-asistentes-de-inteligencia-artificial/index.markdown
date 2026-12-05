@@ -10,8 +10,8 @@ rss: true
 sharing: true
 comments: true
 promoted: false
-imageHead: "image:asistentes-de-ia.webp"
-imagePost: "image:asistentes-de-ia.webp"
+imageHead: "image:header.svg"
+imagePost: "image:header.svg"
 tags: ["programacion"]
 summary: "El tema de actualidad en este momento es la IA, está por ver si va a ser una evolución útil o una nueva burbuja. Que diferencia hay entre un buscador y un asistente de IA y revisitaindo anteriores evoluciones y burbujas está por ver si realmente son una mejora para realizar diferentes trabajos."
 ---

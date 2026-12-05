@@ -10,8 +10,8 @@ rss: true
 sharing: true
 comments: true
 promoted: false
-imageHead: "image:header.webp"
-imagePost: "image:header.webp"
+imageHead: "image:header.svg"
+imagePost: "image:header.svg"
 tags: ["java"]
 summary: "Mantener la consistencia en el código de un equipo no debería depender de la disciplina individual de cada desarrollador. El análisis estático de código automatiza esta tarea, desde verificar que se siguen las convenciones de formateo hasta detectar patrones que pueden convertirse en errores en producción. En este artículo repaso las herramientas disponibles para Java, comparo las opciones más habituales, Checkstyle, PMD y Spotbugs con alternativas como Spotless y Error Prone, y explico cómo integrarlas en el flujo de trabajo con Gradle."
 ---

@@ -11,8 +11,8 @@ rss: true
 sharing: true
 comments: true
 promoted: false
-imageHead: "image:header.webp"
-imagePost: "image:header.webp"
+imageHead: "image:header.svg"
+imagePost: "image:header.svg"
 tags: ["gnu-linux", "planeta-codigo"]
 summary: "Enviar una foto del DNI para abrir una cuenta o contratar un servicio se ha vuelto algo cotidiano, pero cada copia que entregamos puede acabar en manos equivocadas tras una filtración. Una simple marca de agua dificulta su reutilización y ayuda a identificar el origen de la fuga. En este artículo vemos cómo añadir una marca de agua a una imagen en GNU/Linux con ImageMagick y un script de Bash. ¿Sabes dónde acabará la copia de tu DNI que acabas de enviar? Con ImageMagick y unas líneas de Bash puedes marcarla antes de entregarla, para dificultar su uso fraudulento y rastrear una posible filtración."
 ---

@@ -10,8 +10,8 @@ rss: true
 sharing: true
 comments: true
 promoted: false
-imageHead: "image:header.webp"
-imagePost: "image:header.webp"
+imageHead: "image:header.svg"
+imagePost: "image:header.svg"
 tags: ["java", "planeta-codigo", "programacion"]
 summary: "Procesar un JSON cuya estructura no se conoce de antemano es un problema habitual cuando parte de sus propiedades son dinámicos y no se pueden mapear a un objeto en tiempo de compilación. En este artículo veremos cómo descubrir y recorrer esos atributos desconocidos con Jackson, utilizando JsonNode para inspeccionar el tipo y el valor de cada campo. Además, comprobaremos cómo lograr el mismo resultado con la API estándar de Java, para que puedas elegir la opción que mejor encaje en tu proyecto."
 ---

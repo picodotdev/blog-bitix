@@ -1,0 +1,2 @@
+qpdf --encrypt <user-pass> <owner-pass> 256 -- entrada.pdf salida.pdf
+qpdf --encrypt --user-password="clave-lectura" --owner-password="clave-propietario" --bits=256 -- documento.pdf documento-cifrado.pdf

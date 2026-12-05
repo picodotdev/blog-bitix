@@ -1,1 +1,0 @@
-# echo raspberrypi > /etc/hostname

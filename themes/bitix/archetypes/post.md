@@ -12,8 +12,8 @@ rss: true
 sharing: true
 comments: true
 promoted: false
-imageHead: ""
-imagePost: "image:calibre.png"
+imageHead: "image:header.svg"
+imagePost: "image:header.svg"
 keywords: ""
 tags: ["blog", "planeta-codigo"]
 series: [""]
