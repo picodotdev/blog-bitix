@@ -49,6 +49,6 @@ Para verificar el resultado una vez que el documento tiene contraseña el visor 
 
 El siguiente problema es como comunicar la contraseña por email sin que un atacante la conozca en caso de acceder al correo electrónico por el que se envía el documento. Asi que como contraseña no indique cual erra sino por que datos estaba compuesta y en que formato, esto puede incluir en número del DNI, fecha de nacimiento y número de teléfono móvil que son datos que tenía la empresa del servicio.
 
-El número del DNI, fecha de nacimiento y número de teléfono móvil no son para generar una contraseña fuerte o recomendable por al menos establece una y dificulta el proceso mínimamente, acceder al documento ya requeriría hacerlo de forma explícita o con instrucciones si es por fuerza bruta o requiere poseer los datos con lo que el problema de seguridad es aún más grande.
+El número del DNI, fecha de nacimiento y número de teléfono móvil no forman una contraseña fuerte o recomendable pero al menos establece una conrtraseña y dificulta el proceso mínimamente, acceder al documento ya requeriría romper la seguridad del documento de forma explícita o con instrucciones si es por fuerza bruta o requiere poseer los datos con lo que el problema de seguridad necesario es aún más grande.
 
 {{% /post %}}
