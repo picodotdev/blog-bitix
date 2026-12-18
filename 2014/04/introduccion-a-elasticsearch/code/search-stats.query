@@ -1,0 +1,19 @@
+GET books/_search
+{
+  "size": 0,
+  "aggs": {
+    "stats_price": {
+      "stats": { "field": "precio_amazon" }
+    }
+  }
+}
+
+GET books/_search
+{
+  "size": 0,
+  "aggs": {
+    "stats_price": {
+      "stats": { "field": "paginas" }
+    }
+  }
+}

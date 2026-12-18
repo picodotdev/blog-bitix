@@ -1,0 +1,75 @@
+PUT books
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "analysis": {
+      "filter": {
+        "es_stop":       { "type": "stop",    "stopwords": "_spanish_" },
+        "es_stemmer":    { "type": "stemmer", "language": "light_spanish" },
+        "en_stop":       { "type": "stop",    "stopwords": "_english_" },
+        "en_stemmer":    { "type": "stemmer", "language": "english" },
+        "en_possessive": { "type": "stemmer", "language": "possessive_english" }
+      },
+      "analyzer": {
+        "texto_es": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["lowercase", "es_stop", "es_stemmer", "asciifolding"]
+        },
+        "texto_en": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["en_possessive", "lowercase", "en_stop", "en_stemmer"]
+        }
+      },
+      "normalizer": {
+        "minusculas_sin_acentos": {
+          "type": "custom",
+          "filter": ["lowercase", "asciifolding"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "id":               { "type": "keyword" },
+      "titulo_en": {
+        "type": "text",
+        "analyzer": "texto_en",
+        "fields": {
+          "exacto":  { "type": "text", "analyzer": "standard" },
+          "keyword": { "type": "keyword", "normalizer": "minusculas_sin_acentos", "ignore_above": 256 }
+        }
+      },
+      "titulo_es": {
+        "type": "text",
+        "analyzer": "texto_es",
+        "fields": {
+          "exacto":  { "type": "text", "analyzer": "standard" },
+          "keyword": { "type": "keyword", "normalizer": "minusculas_sin_acentos", "ignore_above": 256 }
+        }
+      },
+      "descripcion_en":   { "type": "text", "analyzer": "texto_en" },
+      "descripcion_es":   { "type": "text", "analyzer": "texto_es" },
+      "autor": {
+        "type": "text",
+        "analyzer": "standard",
+        "fields": {
+          "keyword": { "type": "keyword", "normalizer": "minusculas_sin_acentos" }
+        }
+      },
+      "precio_amazon":    { "type": "scaled_float", "scaling_factor": 100 },
+      "isbn":             { "type": "keyword" },
+      "generos":          { "type": "keyword" },
+      "paginas":          { "type": "integer" },
+      "anio_publicacion": { "type": "short" },
+      "url_goodreads":    { "type": "keyword", "index": false, "doc_values": false },
+      "url_amazon_es":    { "type": "keyword", "index": false, "doc_values": false },
+      "valoracion_media": { "type": "float" },
+      "num_valoraciones": { "type": "integer" },
+      "listas":           { "type": "keyword" }
+    }
+  }
+}

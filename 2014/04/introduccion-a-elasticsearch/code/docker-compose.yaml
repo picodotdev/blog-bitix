@@ -1,0 +1,99 @@
+name: elasticsearch 
+
+services:
+  elasticsearch-1:
+    image: elasticsearch:9.5.5
+    container_name: elasticsearch-1
+    ports:
+      - "9200:9200"
+    environment:
+      - ELASTIC_PASSWORD=elasticsearch
+      - cluster.name=elasticsearch-cluster
+      - node.name=elasticsearch-1
+      - cluster.initial_master_nodes=elasticsearch-1
+      - cluster.initial_master_nodes=elasticsearch-1,elasticsearch-2
+      - discovery.seed_hosts=elasticsearch-2
+      - xpack.security.enabled=true
+      - xpack.security.http.ssl.enabled=true
+      - xpack.security.http.ssl.key=/usr/share/elasticsearch/config/tls/elasticsearch-1/elasticsearch-1.key
+      - xpack.security.http.ssl.certificate=/usr/share/elasticsearch/config/tls/elasticsearch-1/elasticsearch-1.crt
+      - xpack.security.http.ssl.certificate_authorities=/usr/share/elasticsearch/config/tls/ca/ca.crt
+      - xpack.security.transport.ssl.enabled=true
+      - xpack.security.transport.ssl.key=/usr/share/elasticsearch/config/tls/elasticsearch-1/elasticsearch-1.key
+      - xpack.security.transport.ssl.certificate=/usr/share/elasticsearch/config/tls/elasticsearch-1/elasticsearch-1.crt
+      - xpack.security.transport.ssl.certificate_authorities=/usr/share/elasticsearch/config/tls/ca/ca.crt
+      - xpack.security.transport.ssl.verification_mode=certificate
+    networks:
+      - elastic
+    volumes:
+      - elasticsearch-data-1:/usr/share/elasticsearch/data
+      - ./certs:/usr/share/elasticsearch/config/tls:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s --cacert config/tls/ca/ca.crt -u elastic:$${ELASTIC_PASSWORD} https://localhost:9200/_cluster/health | grep -qE '\"status\":\"(green|yellow)\"'"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      
+  elasticsearch-2:
+    image: elasticsearch:9.5.5
+    container_name: elasticsearch-2
+    environment:
+      - ELASTIC_PASSWORD=elasticsearch
+      - cluster.name=elasticsearch-cluster
+      - node.name=elasticsearch-2
+      - cluster.initial_master_nodes=elasticsearch-1,elasticsearch-2
+      - discovery.seed_hosts=elasticsearch-1
+      - xpack.security.enabled=true
+      - xpack.security.http.ssl.enabled=true
+      - xpack.security.http.ssl.key=/usr/share/elasticsearch/config/tls/elasticsearch-2/elasticsearch-2.key
+      - xpack.security.http.ssl.certificate=/usr/share/elasticsearch/config/tls/elasticsearch-2/elasticsearch-2.crt
+      - xpack.security.http.ssl.certificate_authorities=/usr/share/elasticsearch/config/tls/ca/ca.crt
+      - xpack.security.transport.ssl.enabled=true
+      - xpack.security.transport.ssl.key=/usr/share/elasticsearch/config/tls/elasticsearch-2/elasticsearch-2.key
+      - xpack.security.transport.ssl.certificate=/usr/share/elasticsearch/config/tls/elasticsearch-2/elasticsearch-2.crt
+      - xpack.security.transport.ssl.certificate_authorities=/usr/share/elasticsearch/config/tls/ca/ca.crt
+      - xpack.security.transport.ssl.verification_mode=certificate
+    networks:
+      - elastic
+    volumes:
+      - elasticsearch-data-2:/usr/share/elasticsearch/data
+      - ./certs:/usr/share/elasticsearch/config/tls:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s --cacert config/tls/ca/ca.crt -u elastic:$${ELASTIC_PASSWORD} https://localhost:9200/_cluster/health | grep -qE '\"status\":\"(green|yellow)\"'"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+
+  kibana:
+    image: kibana:9.5.5
+    container_name: kibana
+    depends_on:
+      elasticsearch-1:
+        condition: service_healthy
+      elasticsearch-2:
+        condition: service_healthy
+    ports:
+      - 5601:5601
+    environment:
+      - SERVERNAME=kibana
+      - ELASTICSEARCH_HOSTS=https://elasticsearch-1:9200
+      - ELASTICSEARCH_USERNAME=kibana_system
+      - ELASTICSEARCH_PASSWORD=kibana
+      - SERVER_SSL_ENABLED=true
+      - SERVER_SSL_CERTIFICATE=/usr/share/kibana/config/certs/elasticsearch-1/elasticsearch-1.crt
+      - SERVER_SSL_KEY=/usr/share/kibana/config/certs/elasticsearch-1/elasticsearch-1.key
+      - ELASTICSEARCH_SSL_CERTIFICATEAUTHORITIES=/usr/share/kibana/config/certs/ca/ca.crt
+    networks:
+      - elastic
+    volumes:
+      - kibana-data:/usr/share/kibana/data
+      - ./certs:/usr/share/kibana/config/certs:ro
+
+networks:
+  elastic:
+
+volumes:
+  elasticsearch-data-1:
+  elasticsearch-data-2:
+  kibana-data:
+

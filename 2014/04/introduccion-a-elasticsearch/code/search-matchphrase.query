@@ -1,0 +1,11 @@
+GET libros/_search
+{
+  "query": {
+    "match_phrase": {
+      "resumen": {
+        "query": "arquitectura hexagonal",
+        "slop": 1
+      }
+    }
+  }
+}

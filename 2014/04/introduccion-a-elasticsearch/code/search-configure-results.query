@@ -1,0 +1,14 @@
+GET books/_search
+{
+  "from": 0,
+  "size": 10,
+  "query": {
+    "term": {
+      "generos": "Java"
+    }
+  },
+  "sort": [
+    { "precio_amazon": { "order": "desc" } },
+    { "id": { "order": "asc" } }
+  ]
+}
