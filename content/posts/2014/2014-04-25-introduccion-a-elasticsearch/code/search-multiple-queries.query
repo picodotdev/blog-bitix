@@ -1,0 +1,28 @@
+GET books/_search
+{
+  "size": 0,
+  "aggs": {
+    "java": {
+      "filter": { "match": { "titulo_es": "java" } },
+      "aggs": {
+        "libros": {
+          "top_hits": {
+            "size": 5,
+            "sort": [ { "precio_amazon": "asc" } ]
+          }
+        }
+      }
+    },
+    "linux": {
+      "filter": { "match": { "titulo_es": "linux" } },
+      "aggs": {
+        "libros": {
+          "top_hits": {
+            "size": 10,
+            "sort": [ { "anio_publicacion": "desc" } ]
+          }
+        }
+      }
+    }
+  }
+}

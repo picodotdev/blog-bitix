@@ -1,0 +1,12 @@
+GET books/_search
+{
+  "query": {
+    "range": {
+      "anio_publicacion": {
+        "gte": 2016,
+        "lte": 2026
+      }
+    }
+  },
+  "sort": [ { "anio_publicacion": "desc" } ]
+}

@@ -1,0 +1,6 @@
+GET books/_search
+{
+  "query": {
+    "wildcard": { "titulo_es.keyword": { "value": "*Linux*", "case_insensitive": true } }
+  }
+}

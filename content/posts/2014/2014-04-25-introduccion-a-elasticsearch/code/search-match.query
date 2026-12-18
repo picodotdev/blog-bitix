@@ -1,0 +1,12 @@
+GET books/_search
+{
+  "query": {
+    "match": {
+      "titulo_es": {
+        "query": "concurrencia java",
+        "operator": "and",
+        "fuzziness": "AUTO"
+      }
+    }
+  }
+}

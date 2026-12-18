@@ -1,0 +1,6 @@
+GET books/_search
+{
+  "query": {
+    "term": { "generos": { "value": "java", "case_insensitive": true } }
+  }
+}

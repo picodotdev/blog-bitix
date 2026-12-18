@@ -1,0 +1,19 @@
+GET books/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        { "match": { "titulo_es": "java" } }
+      ],
+      "filter": [
+        { "term": { "generos": "Programming" } }
+      ],
+      "should": [
+        { "match": { "titulo_es": "concurrencia" } }
+      ],
+      "must_not": [
+        { "term": { "generos": "infantil" } }
+      ]
+    }
+  }
+}

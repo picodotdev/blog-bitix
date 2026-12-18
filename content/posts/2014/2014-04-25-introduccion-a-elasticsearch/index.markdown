@@ -4,94 +4,164 @@ type: "post"
 title: "Introducción a Elasticsearch"
 url: "/2014/04/introduccion-a-elasticsearch/"
 date: 2014-04-25T17:15:05+02:00
-updated: 2015-11-10T19:00:00+01:00
+updated: 2026-12-18T19:00:00+02:00
 index: true
 rss: true
 sharing: true
 comments: true
-imagePost: "logotype:elastic-elasticsearch.svg"
+imageHead: "image:header.svg"
+imagePost: "image:header.svg"
 tags: ["software", "programacion", "planeta-codigo"]
-summary: "Elasticsearch es una potente herramienta que nos permite indexar una gran volumen de datos y posteriormente hacer consultas sobre ellos soportando entre otras muchas cosas búsquedas aproximadas, facetas y resaltado. Un uso puede ser hacer consultas de texto completo, al estar los datos indexados los resultados se obtienen de forma muy rápida."
+summary: "Elasticsearch es una base de datos NoSQL de documentos, basada en Apache Lucene, que destaca por sus búsquedas de texto completo. En este artículo repasamos sus conceptos fundamentales y, con un clúster en Docker Compose, aprendemos a crear índices, indexar documentos, definir _mappings_, hacer búsquedas y obtener agregaciones."
 ---
 
 {{% post %}}
 
 {{< logotype image="elastic-elasticsearch.svg" >}}
 
-Continuando con la forma de como dar solución a la búsquedas en las entidades de dominio en esta entrada profundizaré en la solución que comentaba de usar [Elasticsearch][elasticsearch]. Elasticsearch se basa en [Lucene](https://lucene.apache.org/core/) pero expone su funcionalidad a través de una interfaz REST recibiendo y enviando datos en formato JSON y oculta mediante esta interfaz los detalles internos de Lucene. Esta interfaz permite que pueda ser utilizada por cualquier plataforma no solo Java, puede usarse desde Python, .NET, PHP o incluso desde un navegador con JavaScript. Es persistente, es decir, que lo que indexemos en ella sobrevivirá a un reinicio del servidor.
+[Elasticsearch][elasticsearch] es una base de datos NoSQL de documentos especializada en búsquedas, destacando por búsquedas a texto completo con análisis de textos, generalmente no es la base de datos principal de almacenamiento sino que se suele utilizar como una base de datos secundaria desnormalizada. La base de datos principal puede ser una base de datos relacional con los datos normalizados cuyos datos son exportados e indexados a Elasticsearch.
 
-Como comentaba en [el artículo anterior de búsquedas sobre entidades de dominio](https://elblogdepicodev.blogspot.com.es/2013/08/busquedas-de-texto-completo-en-objetos-de-dominio.html) ES nos puede servir para hacer búsquedas a texto completo pero también podemos hacer otra serie de cosas adicionales que no podemos con una base de datos relacional aunque soporte en su lenguaje SQL búsqueda a texto completo, por ejemplo, resaltado (highlight) y facetas (facets), también permite hacer búsquedas vagas (fuzzy) y soporta diferentes analizadores según el idioma de la propiedad en que se busque. El indexar y desindexar los datos en elasticsearch para que luego puedan ser buscados es responsabilidad nuestra y además de insertarlos o eliminarlos en la base de datos debemos hacer lo mismo en ES ya sea haciéndolo en ambos sitios a la vez o mediante un proceso de fondo que se encargue de ello.
+Ofrece una interfaz REST y usa internamente [Apache Lucene][apache-lucene] para el análisis e indexación. Los datos se guardan en índices que serán las tablas de base de datos relacional, en cada índice se guardan documentos en formato JSON que serían las filas en una base de datos relacional y cada documento JSON tiene campos que serían las columnas en una base de datos relacional.
 
-La instalación de ES es muy sencilla, basta con [descargar el zip de su distribución](https://www.elastic.co/es/downloads/), descomprimirlo e iniciarlo con el siguiente comando:
+Elasticsearch destaca por sus búsquedas con _fuzziness_ y texto completo, agregaciones, análisis de texto con soporte para varios idiomas.
 
-{{< code file="script-1.sh" language="bash" options="" >}}
+La documentación de Elasticsearch es una documentación de referencia, para aprender en mi caso probablemente he necesitado buscar algún manual, libro y cursos que me explicase de una forma más didáctica.
 
-Después de unos segundos deberemos ver algo como lo siguiente.
+{{< tableofcontents >}}
 
-{{< image
-    gallery="true"
-    image1="image:elasticsearch.webp" optionsthumb1="300x200" >}}
+## Conceptos: Cluster, índices, documentos, shards y réplicas
 
-Elasticsearch usa sus propios conceptos y aunque no es una base de datos relacional algunos pueden ser similares. Lo que en en una base de datos relacional es un esquema en ES es un índice, lo que en la primera es una tabla en ES es un tipo, continuando una fila en ES es un documento y finalmente una columna es una propiedad en ES.
+Para Elasticsearch una instancia de servidor es un nodo y todo nodo está en un cluster aunque el cluster esté formado por un único nodo. Normalmente, un cluster en producción está compuesto de varios nodos para aumentar la disponibilidad y el rendimiento. También normalmente los nodos están en diferentes máquinas aunque para desarrollo pueden estar en una misma máquina. 
 
-La documentación de Elasticsearch es un documentación de referencia probablemente pero para aprender a sacarle el máximo provecho probablemente debamos buscar algún manual o libro que nos lo explique de una forma más didáctica. Algunas opciones son el libro [Exploring Elasticsearch](https://exploringelasticsearch.com/) y el [tutorial Elasticsearch](https://www.elasticsearchtutorial.com/).
-
-Veamos como crear y borrar un índice, para ello utilizaremos la herramienta curl:
-
-{{< code file="script-2.sh" language="bash" options="" >}}
-
-Aunque Elasticsearch es orientado a documentos y estos no tienen que adherirse a un esquema como en una base de datos relacional, podemos instruir a Elasticsearch como queremos que haga las búsquedas sobre los campos del documento. Para ello definimos la correspondencia (mapping). A continuación pondré el caso hipotético de un tipo libro que tiene las propiedades de nombre y descripción en varios idiomas, una serie de etiquetas para catalogarlo y una cantidad.
-
-{{< code file="script-3.sh" language="bash" options="" >}}
-
-Con la siguiente petición podemos ver el mapeo de un tipo.
-
-{{< code file="script-4.sh" language="bash" options="" >}}
-
-El mapeo no es necesario definirlo previamente pero es aconsejable para ciertas propiedades sino queremos que ES tome valores por defecto o haga suposiciones, a continuación insertamos los documentos. Cada documento tiene un identificativo que deberemos asignarle y para indexarlo básicamente proporcionamos un JSON con las propiedades del documento. Elasticsearch se encargará de indexarlo para que una búsqueda posterior se ejecute rápidamente.
-
-{{< code file="script-5.sh" language="bash" options="" >}}
-
-Con las anteriores peticiones hemos indexado 3 documentos, podemos ver los datos de cada uno de ellos con:
-
-{{< code file="script-6.sh" language="bash" options="" >}}
-
-Una vez tenemos unos cuantos documentos indexados en ES podemos empezar a hacer búsquedas. Elasticsearch para hacer las búsquedas usa su propio lenguaje de DSL, no es sencillo y la documentación de ES no es muy útil para aprender a como usarla. Pondré algunos ejemplos simples, probablemente no reales y no representativos de todo el potencial que puede ofrecer ES. El primero es una búsqueda por una determinada palabra.
-
-{{< code file="script-7.sh" language="bash" options="" >}}
-
-Una búsqueda similar a la anterior pero con más condiciones, exigiendo que no tenga unas palabras en concreto y algunas que deberían tener haciendo que ES valore más los documentos que las tengan.
-
-{{< code file="script-8.sh" language="bash" options="" >}}
-
-Además de búsquedas ES puede ofrecernos más funcionalidades como las facetas con las que podemos obtener un sumatorio de los resultados. En la siguiente consulta buscamos los documentos con una determinada palabra y además le pedimos a ES que nos devuelva cuantos documentos hay que cumplan ese criterio en cada etiqueta. Esto probablemente es lo que usen en la tienda de Amazon cuando muestran cuantos elementos hay en las diferentes categorizaciones. Aunque en Amazon solo muestran las categorías de los elementos buscados probablemente podrían mostrar cuantos elementos hay en cada una de esas categorías.
-
-{{< code file="script-9.sh" language="bash" options="" >}}
+Los documentos es el elemento básico que almacena Elasticsearch, el documento se proporciona en formato JSON. Los documentos se analizan y almacenan en índices para una búsqueda rápida posterior. Los índices se particionan en _shards_ y estos se distribuyen entre los nodos. Los _shards_ permiten el escalado horizontal, a su vez cada _shard_ puede tener varias copias o replicas que también se distribuyen entre los nodos.
 
 {{< image
     gallery="true"
-    image1="image:categorias-amazon.webp" optionsthumb1="300x200" title1="Categorías de productos (facets) en Amazon" >}}
+    image1="image:elasticsearch-conceptos.svg" optionsthumb1="650x450" title1="Conceptos de Elasticsearch"
+    caption="Conceptos de Elasticsearch" >}}
 
-Otra de las funcionalidades que nos puede interesar es que ES nos ofrezca sugerencias para determinados términos, en el siguiente ejemplo solicitamos además de la búsqueda sugerencias para algunas palabras que tienen fallos de escritura.
+## Inverted index
 
-{{< code file="script-10.sh" language="bash" options="" >}}
+Los documentos se analizan y se indexan en un índice invertido o _inverted index_. El índice invertido está compuesto por una tabla que relaciona los términos extraídos del análisis de los campos del documento y que documentos contienen el término. Un índice guarda documentos de un mismo concepto como un índice para países, compras, libros u otro concepto del dominio de la aplicación. En el índice se almacenan algunos metadatos adicionales además de los términos, como la posición del término en el documento.
 
-Finalmente, otra cosa que nos puede interesar es que ES nos resalte las palabras de determinados campos para destacar las coincidencias de los resultados de forma visual que se han encontrado. Esto necesita { store: "yes" } en la correspondencia de la propiedad.
+{{< image
+    gallery="true"
+    image1="image:inverted-index.svg" optionsthumb1="650x450" title1="Índice invertido"
+    caption="Índice invertido o inverted index" >}}
 
-{{< code file="script-11.sh" language="bash" options="" >}}
+## Character filter, tokenizer, token filter
 
-Estos son solo unos pocos ejemplos, ES seguro que puede ofrecer muchas cosas más que leyendo solo la documentación de referencia es difícil descubrir. Unos buenos libros que explican muchas de las posibilidades y opciones de forma más didáctica son [Elasticsearch: The Definitive Guide](https://amzn.to/3w3Rx7P) y/o [Elasticsearch Server](https://amzn.to/42m6DBH), en algunos casos la documentación propia del proyecto es suficiente pero en el caso de Elasticsearch algunos libros como estos son casi necesarios para dominarlo.
+El análisis de los campos del documento se compone de:
 
-{{< amazon
-    linkids="https://amzn.to/3w3Rx7P,https://amzn.to/42m6DBH"
-    asins="1449358543,B00JXLF7AK"
-    titles="Elasticsearch The Definitive Guide: A Distributed Real-Time Search and Analytics Engine,Elasticsearch Server" >}}
+* Un _character filter_, que elimina algunos caracteres del campo, adecuando el texto a un formato más limpio. Un filtro puede ser para eliminar caracteres de puntuación como «,», «.», «?», «!» y «“».
+* Un _tokenizer_ que trocea un texto en diferentes elementos, pueden ser palabras.
+* Un _token filter_, que procesa los tokens generados por el tokenizer que los puede modificar, puede añadir o eliminar tokens. Por ejemplo para transformar el token en su raíz, o convertir un token en su sinónimo.
 
-{{< reference >}}
-* [Búsquedas de texto completo en objetos de dominio](https://elblogdepicodev.blogspot.com.es/2013/08/busquedas-de-texto-completo-en-objetos-de-dominio.html)
-* [Elasticsearch](http://www.elasticsearch.org)
-* [Exploring Elasticsearch](http://exploringelasticsearch.com/)
-* [Tutorial Elasticsearch](http://www.elasticsearchtutorial.com/)
-{{< /reference >}}
+## Cluster de Elasticsearch con Docker Compose
+
+Para los ejemplos de consultas he utilizado el siguiente cluster de Elasticsearch formado por dos nodos y la instancia de Kibana que tiene un editor que ofrece asistencia de código al crear las consultas y una interfaz gráfica desde el navegador para ejecutarlas, disponible en la dirección _localhost_ con usuario _elastic_ un contrseña _elasticsearch_.
+
+{{< code file="docker-compose.yaml" language="yaml" options="" >}}
+{{< code file="docker-compose-up.sh" language="bash" options="" >}}
+
+Para acceder a Kibana es necesario crear un usuario.
+
+{{< code file="create-kibana-user.sh" language="bash" options="" >}}
+
+Las siguientes consultas devuelven el estado de cluster, índices y _shards_.
+
+{{< code file="cluster-health.sh" language="bash" options="" >}}
+{{< code file="cluster-health.json" language="json" options="" >}}
+{{< code file="cluster-health.query" language="plain" options="" >}}
+
+{{< image
+    gallery="true"
+    image1="image:elasticsearch-kibana-devtools.webp" optionsthumb1="650x450" title1="Elasticsearch health"
+    caption="Elasticsearch health" >}}
+
+## Crear un índice
+
+Para poder guardar documentos en Elasticsearch es necesario crear primero un índice. Elasticsearch ofrece una interfaz REST para su interacción. Las peticiones pueden lanzarse desde la línea de comandos con el comando _curl_ y desde la interfaz gráfica devtools que ofrece [Kibana][kibana]. Al crear el índice es posible indica el número de _shards_ y réplicas.
+
+{{< code file="create-index.sh" language="bash" options="" >}}
+{{< code file="create-index.query" language="plain" options="" >}}
+{{< code file="index-status.sh" language="bash" options="" >}}
+{{< code file="index-status.query" language="plain" options="" >}}
+
+## Indexar un documento
+
+Una vez creado el índice ya es posible indexar documentos. Los documentos a indexar se proporcionan en formato JSON.
+
+{{< code file="index-document.query" language="plain" options="" >}}
+
+## Indexar documentos de forma masiva
+
+Elasticsearch puede indexar millones de documentos en un índice, hacerlo uno a uno no es lo más eficiente. Dado que Elasticsearch se suele utilizar como base de datos secundaria es habitual realizar una indexación de forma masiva o _bulk_.
+
+El formato que se utiliza es NDJSON, cada documento se indexa con dos líneas, una primera línea para indicar el identificativo del documento y una segunda línea para el documento.
+
+{{< code file="index-documents.sh" language="bash" options="" >}}
+{{< code file="books-bulk.ndjson" language="json" options="" >}}
+
+## Definir un _mapping_ para un índice
+
+Los índices tienen un esquema o _mapping_ que define la estructura de los documentos que se indexa y como se analizan los documentos. En caso de no definir uno Elasticsearch lo infiere a partir del documento que se indexa. El _mapping_ es el esquema de los documentos en una base de datos relacional, que define que campos tienen los documentos, de que tipo y que analizadores se utilizan. Para ser más estrictos en lo que se indexa en un índice es posible definir el _mapping_ por adelantado. Un mismo campo de un documento se puede analizar de diferentes formas al indexar, mutifields.
+
+{{< code file="create-index-mapping.query" language="plain" options="" >}}
+{{< code file="get-mapping.query" language="plain" options="" >}}
+
+## Hacer una búsqueda
+
+Indexados los documentos Elasticsearch ofrece una colección muy amplia de búsquedas. Por términos, ids, prefijos, patrones y más.
+
+* [Term-level queries](https://www.elastic.co/docs/reference/query-languages/query-dsl/term-level-queries)
+
+{{< code file="search-term.query" language="plain" options="" >}}
+{{< code file="search-ids.query" language="plain" options="" >}}
+{{< code file="search-prefix.query" language="plain" options="" >}}
+{{< code file="search-wildcard.query" language="plain" options="" >}}
+{{< code file="search-exists.query" language="plain" options="" >}}
+{{< code file="search-bool.query" language="plain" options="" >}}
+
+## Búsquedas de texto completo o _full text search_
+
+Las búsquedas a texto completo analizan también la frase de búsqueda transformándola en los mismos términos que se han indexado para buscar coincidencias.
+
+* [Full text queries](https://www.elastic.co/docs/reference/query-languages/query-dsl/full-text-queries)
+
+{{< code file="search-match.query" language="plain" options="" >}}
+
+## Configurar los resultados de búsqueda
+
+Hay varios parámetros que afectan a los resultados de búsqueda como el número de resultados, criterio de ordenación y paginación.
+
+{{< code file="search-configure-results.query" language="plain" options="" >}}
+
+## Agregaciones
+
+Las agregaciones permiten devolver no datos de documentos individuales sino datos calculados de varios documentos, como el mínimo, máximo o media de un campo para los resultados de los documentos de una consulta.
+
+{{< code file="search-stats.query" language="plain" options="" >}}
+
+Algunas búsquedas devuelven los datos agrupados en rangos o _buckets_. Por ejemplo para conocer el número de compras en un estado junto con las compras en ese estado.
+
+{{< code file="search-range.query" language="plain" options="" >}}
+{{< code file="search-histogram.query" language="plain" options="" >}}
+
+## Varias consultas en una misma petición
+
+Es posible realizar varias consultas en una misma petición y obtener los resultados de las consultas en la misma respuesta. Esto ayuda a reducir el número de peticiones individuales a realizar a Elasticsearch.
+
+{{< code file="search-multiple-queries.query" language="plain" options="" >}}
+
+## Otras funcionalidades
+
+Elasticsearch ofrece muchas formas de hacer búsquedas como las mostradas en los anteriores casos. El número de funcionalidades que ofrece es amplio y no es fácil abarcar todo en un solo artículo. Otras funcionalidades que ofrece son:
+
+* Facetas
+* Sinónimos
+* Resaltado o _highlighting_
+
+{{% sourcecode git="blog-ejemplos/tree/master/Elasticsearch" command="docker compose up" %}}
 
 {{% /post %}}

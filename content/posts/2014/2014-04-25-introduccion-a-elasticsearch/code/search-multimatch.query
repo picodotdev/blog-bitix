@@ -1,0 +1,12 @@
+GET libros/_search
+{
+  "explain": true,
+  "query": {
+    "multi_match": {
+      "query": "java concurrencia",
+      "fields": ["titulo^3", "resumen", "etiquetas"],
+      "type": "best_fields",
+      "tie_breaker": 0.3
+    }
+  }
+}

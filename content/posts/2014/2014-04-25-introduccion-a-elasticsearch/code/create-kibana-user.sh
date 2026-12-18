@@ -1,0 +1,1 @@
+docker exec elasticsearch-1 curl -s --insecure -u elastic:elasticsearch -X POST https://localhost:9200/_security/user/kibana_system/_password -H 'Content-Type: application/json' -d '{"password":"kibana"}'
