@@ -57,9 +57,11 @@ El análisis de los campos del documento se compone de:
 * Un _tokenizer_ que trocea un texto en diferentes elementos, pueden ser palabras.
 * Un _token filter_, que procesa los tokens generados por el tokenizer que los puede modificar, puede añadir o eliminar tokens. Por ejemplo para transformar el token en su raíz, o convertir un token en su sinónimo.
 
+* [Text analysis](https://www.elastic.co/docs/manage-data/data-store/text-analysis)
+
 ## Cluster de Elasticsearch con Docker Compose
 
-Para los ejemplos de consultas he utilizado el siguiente cluster de Elasticsearch formado por dos nodos y la instancia de Kibana que tiene un editor que ofrece asistencia de código al crear las consultas y una interfaz gráfica desde el navegador para ejecutarlas, disponible en la dirección _localhost_ con usuario _elastic_ un contrseña _elasticsearch_.
+Para los ejemplos de consultas he utilizado el siguiente cluster de Elasticsearch formado por dos nodos y la instancia de Kibana que tiene un editor que ofrece asistencia de código al crear las consultas y una interfaz gráfica desde el navegador para ejecutarlas, disponible en la dirección _https://localhost:5601/app/dev_tools_ con usuario _elastic_ un contrseña _elasticsearch_.
 
 {{< code file="docker-compose.yaml" language="yaml" options="" >}}
 {{< code file="docker-compose-up.sh" language="bash" options="" >}}
@@ -106,6 +108,8 @@ El formato que se utiliza es NDJSON, cada documento se indexa con dos líneas, u
 ## Definir un _mapping_ para un índice
 
 Los índices tienen un esquema o _mapping_ que define la estructura de los documentos que se indexa y como se analizan los documentos. En caso de no definir uno Elasticsearch lo infiere a partir del documento que se indexa. El _mapping_ es el esquema de los documentos en una base de datos relacional, que define que campos tienen los documentos, de que tipo y que analizadores se utilizan. Para ser más estrictos en lo que se indexa en un índice es posible definir el _mapping_ por adelantado. Un mismo campo de un documento se puede analizar de diferentes formas al indexar, mutifields.
+
+* [Mapping](https://www.elastic.co/docs/manage-data/data-store/mapping)
 
 {{< code file="create-index-mapping.query" language="plain" options="" >}}
 {{< code file="get-mapping.query" language="plain" options="" >}}
