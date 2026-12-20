@@ -45,9 +45,9 @@ Tres libros que me han ayudado a adquirir unos conceptos básicos sobre economí
 Son libros cortos que se leen en un par de semanas teniendo un poco de tiempo todos los días, con la posibilidad de leerlos desde el móvil, ordenador con un navegador o un lector de libros electrónicos [Amazon Kindle][amazon-kindle]. Simplemente con estos tres libros uno está mucho más preparado. Estos tres libros complementados con los otros recursos a continuación, uno se da cuenta de hasta que punto los bancos abusan de sus clientes por mucha CNMV y requisitos que se establezcan, si hasta la encuesta de perfilado del cliente es casi rellenada por el empleado del banco.
 
 {{< amazon
-    linkids="https://amzn.to/3SkNk6W,https://amzn.to/49dkoER,https://amzn.to/3Si4nXl"
-    asins="B09VQ1PPKF,B08NTY588N,B08NZTZDHN"
-    titles="Invierte con poco,Invierte en ti,Menos costes más rentabilidad" >}}
+    linkids="https://amzn.to/3SkNk6W,https://amzn.to/49dkoER,https://amzn.to/3Si4nXl,https://link.amazon/B02561szZ,https://link.amazon/B0dYCRKtV,https://link.amazon/B074EDgd4"
+    asins="B09VQ1PPKF,B08NTY588N,B08NZTZDHN,8408268139,8423425401,8411487660"
+    titles="Invierte con poco,Invierte en ti,Menos costes más rentabilidad,La psicología del dinero,El pequeño libro para invertir con sentido común,Un paseo aleatorio por Wall Street" >}}
 
 ### Recursos
 
