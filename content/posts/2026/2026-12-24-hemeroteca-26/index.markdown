@@ -74,7 +74,7 @@ Para la imagen de cabecera empecé usando Gemini pero me costaba un tiempo y var
 
 Sigo ampliando mi colección de libros técnicos. Estos son los que he comprado durante el 2026. También aprovechando el black friday con sus descuentos he comprado algunos cursos de [Udemy][udemy]. Un par de ellos para aprender y tratar de mejorar mi inglés y otros para aprender con algo más de profundidad [Redis][redis] y [MongoDB][mongodb].
 
-Libros.
+Libros. El único libro que me queda de leer es _The Hard Thing About Hard Things_.
 
 * [Head First Design Patterns: Building Extensible and Maintainable Object-Oriented Software ](https://link.amazon/B07v4pzTR)
 * [Staff Engineer: Leadership beyond the management track](https://link.amazon/B0f0J0EBo)
