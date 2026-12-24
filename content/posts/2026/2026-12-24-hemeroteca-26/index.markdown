@@ -104,4 +104,9 @@ A lo largo del año he completado algunos de los cursos de Claude, en [Udemy][ud
 
 ¡Buenas fiestas y 2027!.
 
+{{< image
+    gallery="true"
+    image1="image:christmas-tux-2026.webp" optionsthumb1="600x450" title1="Christmas Tux 2025"
+    caption="¡Buenas fiestas y 2027!" source="klowner.com" >}}
+
 {{% /post %}}
