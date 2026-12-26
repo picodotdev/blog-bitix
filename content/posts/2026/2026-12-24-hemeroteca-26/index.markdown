@@ -19,6 +19,8 @@ library: "true"
 
 {{% post %}}
 
+{{< logotype image1="blog-bitix.svg" >}}
+
 Como todos los finales de año me tomo un breve momento para analizar qué ha sido durante este tiempo para el blog. Cuántos artículos he publicado y que campos relevantes he realizado. Desde hace ya unos años bajé el ritmo de publicación de uno a tres artículos a la semana a un artículo cuando tengo un tema para escribir y tengo ganas de dedicarle un tiempo al blog. Aún asi he publicado 20 artículos, un número que está baste bien.
 
 {{< tableofcontents >}}
